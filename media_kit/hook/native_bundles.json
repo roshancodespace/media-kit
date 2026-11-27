@@ -2,29 +2,29 @@
   "schema": 1,
   "bundles": {
     "android_arm64": {
-      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.3.1/default-arm64-v8a.jar",
-      "sha256": "3bbceecd7616d5730e19865342a020834f00bdf77c25900e97c91a6e3e8141f8",
+      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.1.6/default-arm64-v8a.jar",
+      "sha256": "71ad6173913b2b3cfc12237155f109a9f8e7ee82e09ad358ca34030b6954bdc0",
       "format": "zip",
       "root": "lib/arm64-v8a",
       "library": "libmpv.so"
     },
     "android_arm": {
-      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.3.1/default-armeabi-v7a.jar",
-      "sha256": "96c37141ef20d1c73da01887f8ad6244aa7fccb44e805457d3eb15d2d71fde20",
+      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.1.6/default-armeabi-v7a.jar",
+      "sha256": "5371c60647a13971a228d0cfe0a6288671bc55812cda7ac13848946494f5f00f",
       "format": "zip",
       "root": "lib/armeabi-v7a",
       "library": "libmpv.so"
     },
     "android_x64": {
-      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.3.1/default-x86_64.jar",
-      "sha256": "f01e9f1890091f4dd856cd37247e442d151b7815a86306581a1e9317ec566136",
+      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.1.6/default-x86_64.jar",
+      "sha256": "e6b97eb40c3e1c36debe4c54d82bb663cf0cf4a32911a159ce8eb618123e22aa",
       "format": "zip",
       "root": "lib/x86_64",
       "library": "libmpv.so"
     },
     "android_ia32": {
-      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.3.1/default-x86.jar",
-      "sha256": "29919fb6d0e4cd3855ef4c951f1d1e7784889e8715bad3007e718f18b425d4bd",
+      "url": "https://github.com/Predidit/libmpv-android-video-build/releases/download/v1.1.6/default-x86.jar",
+      "sha256": "80d0b0c399a09cb4e00cf4d5dc875a8c0f5f3bf74993865004b7e0da6823a9a9",
       "format": "zip",
       "root": "lib/x86",
       "library": "libmpv.so"
