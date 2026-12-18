@@ -99,6 +99,24 @@ void main(List<String> arguments) async {
           'Android requires libmediakitandroidhelper.so alongside libmpv.so',
         );
       }
+      // A release can supply a source-built libmpv while retaining the
+      // checksum-verified JNI helper and other libraries for the same ABI.
+      final androidMpv = os == OS.android
+          ? input.userDefines.path('android-libmpv-directory')
+          : null;
+      if (androidMpv != null) {
+        final root = Directory.fromUri(androidMpv).path;
+        final replacement = File(p.join(root, bundle.root!, bundle.library));
+        if (!await replacement.exists()) {
+          throw StateError(
+            'Missing Android libmpv override: ${replacement.path}',
+          );
+        }
+        final index = libraries.indexWhere(
+          (file) => p.basename(file.path) == bundle.library,
+        );
+        libraries[index] = replacement;
+      }
       for (final library in libraries) {
         final basename = p.basename(library.path);
         output.assets.code.add(
