@@ -19,6 +19,9 @@ import 'package:media_kit/src/player/web/player/player.dart';
 abstract class MediaKit {
   static bool _initialized = false;
 
+  /// Whether [MediaKit.ensureInitialized] has completed.
+  static bool get isInitialized => _initialized;
+
   /// {@macro media_kit}
   static void ensureInitialized({String? libmpv}) {
     if (_initialized) return;

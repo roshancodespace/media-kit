@@ -33,7 +33,9 @@ void main(List<String> arguments) async {
     }
 
     final source = input.userDefines['source'] ?? 'bundled';
-    if (source == 'system') {
+    final isDownloadable = source == 'downloadable' && os == OS.android;
+    final effectiveSource = source == 'downloadable' ? 'bundled' : source;
+    if (effectiveSource == 'system') {
       if (ohos != null || (os != OS.linux && os != OS.windows)) {
         throw UnsupportedError(
           'System libmpv is supported on Linux and Windows only',
@@ -48,7 +50,7 @@ void main(List<String> arguments) async {
       );
     } else {
       final Directory directory;
-      if (source == 'local') {
+      if (effectiveSource == 'local') {
         final path = input.userDefines.path('library-directory');
         if (path == null) {
           throw ArgumentError('source: local requires library-directory');
@@ -60,7 +62,7 @@ void main(List<String> arguments) async {
         )) {
           if (entity is File) output.dependencies.add(entity.uri);
         }
-      } else if (source == 'bundled') {
+      } else if (effectiveSource == 'bundled') {
         final cache = BundleCache(
           Directory.fromUri(
             input.userDefines.path('cache-directory') ??
@@ -101,6 +103,9 @@ void main(List<String> arguments) async {
       }
       for (final library in libraries) {
         final basename = p.basename(library.path);
+        if (isDownloadable && basename == bundle.library) {
+          continue;
+        }
         output.assets.code.add(
           CodeAsset(
             package: input.packageName,

@@ -10,6 +10,10 @@ import 'dart:ffi';
 import 'package:media_kit/ffi/ffi.dart';
 
 abstract final class NativeLibrary {
+  static bool get isInitialized => _resolved != null;
+
+  static String? get resolvedPath => _resolved;
+
   static String get path {
     if (_resolved == null) {
       throw Exception(
@@ -20,6 +24,9 @@ abstract final class NativeLibrary {
   }
 
   static void ensureInitialized({String? libmpv}) {
+    if (_resolved != null && (libmpv == null || _resolved == libmpv)) {
+      return;
+    }
     _prepareLibmpv();
     if (libmpv != null) {
       DynamicLibrary.open(libmpv);
